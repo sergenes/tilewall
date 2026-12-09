@@ -48,8 +48,6 @@ public struct Config: Codable, Equatable {
     /// Action name to key combination, for example "toggle": "ctrl+alt+m". An empty string disables the hotkey.
     public var hotkeys: [String: String]
 
-    /// The backdrop behind each group: "auto" follows the system appearance, "#rrggbb" is a fixed color, "none" disables it.
-    public var backdrop: String
     /// "landscape" lays tiles out in rows, "portrait" in columns.
     public var orientation: Orientation
     /// Ask GitHub once a day whether a newer release exists. Nothing is downloaded.
@@ -82,7 +80,6 @@ public struct Config: Codable, Equatable {
         gap: Double = 0,
         targetAspect: Double = 1.5,
         hotkeys: [String: String] = Config.defaultHotkeys,
-        backdrop: String = "auto",
         orientation: Orientation = .landscape,
         checkForUpdates: Bool = true
     ) {
@@ -91,7 +88,6 @@ public struct Config: Codable, Equatable {
         self.gap = gap
         self.targetAspect = targetAspect
         self.hotkeys = hotkeys
-        self.backdrop = backdrop
         self.orientation = orientation
         self.checkForUpdates = checkForUpdates
     }
@@ -104,7 +100,6 @@ public struct Config: Codable, Equatable {
         gap = try c.decodeIfPresent(Double.self, forKey: .gap) ?? defaults.gap
         targetAspect = try c.decodeIfPresent(Double.self, forKey: .targetAspect) ?? defaults.targetAspect
         hotkeys = defaults.hotkeys.merging(try c.decodeIfPresent([String: String].self, forKey: .hotkeys) ?? [:]) { _, new in new }
-        backdrop = try c.decodeIfPresent(String.self, forKey: .backdrop) ?? defaults.backdrop
         orientation = try c.decodeIfPresent(Orientation.self, forKey: .orientation) ?? defaults.orientation
         checkForUpdates = try c.decodeIfPresent(Bool.self, forKey: .checkForUpdates) ?? defaults.checkForUpdates
         guard focusFraction > 0, focusFraction <= 1 else {

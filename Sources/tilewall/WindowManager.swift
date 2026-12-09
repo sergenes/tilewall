@@ -60,7 +60,6 @@ final class WindowManager {
     var equalTiles: Bool { equal.isOn }
     /// The group that held the focused window at the last retile, nil when focus was outside every group.
     private var focusedGroup: String?
-    private let backdrop = Backdrop()
     private static let minGroupSize = CGSize(width: 320, height: 200)
     private var observers: [pid_t: AXObserver] = [:]
     private var pending: DispatchWorkItem?
@@ -257,7 +256,7 @@ final class WindowManager {
     func retile() {
         pending?.cancel()
         pending = nil
-        guard !paused else { return backdrop.hide() }
+        guard !paused else { return }
         // Resizing a window under a pressed mouse button turns the click into a drag or a text selection.
         // While the button is down tilewall only follows: a dragged tile takes the rest of its group along.
         guard NSEvent.pressedMouseButtons == 0 else {
@@ -296,16 +295,6 @@ final class WindowManager {
             }
         }
         forgetClosedWindows(visible: alive)
-        refreshBackdrop()
-    }
-
-    private func refreshBackdrop() {
-        let frames = lastGroups.map { group in
-            (screen: group.screen,
-             frame: group.windows.compactMap { applied[$0.id]?.result }.reduce(CGRect.null) { $0.union($1) },
-             tiles: group.windows.map(\.id))
-        }
-        backdrop.update(frames, color: Backdrop.color(config.backdrop))
     }
 
     /// A group behaves like one window: when focus enters it from outside, all of its tiles come to the front.
@@ -348,7 +337,6 @@ final class WindowManager {
                 AXUIElementSetAttributeValue(window.element, kAXPositionAttribute as CFString, value)
             }
         }
-        refreshBackdrop()
     }
 
     /// After the button is released: a group dropped on another display moves there and fills that screen.
@@ -430,7 +418,6 @@ final class WindowManager {
 
     func setPaused(_ value: Bool) -> String {
         paused = value
-        if value { backdrop.hide() }
         if !value {
             applied.removeAll()
             retile()

@@ -234,6 +234,11 @@ final class TilesTests: XCTestCase {
         XCTAssertEqual(config.removeRules(bundleID: "org.example", appName: "Example"), 0)
     }
 
+    func testConfigWithTheRemovedBackdropKeyStillLoads() throws {
+        let config = try JSONDecoder().decode(Config.self, from: Data(#"{"backdrop": "auto", "gap": 4}"#.utf8))
+        XCTAssertEqual(config.gap, 4)
+    }
+
     func testInvalidTitlePatternMatchesNothing() {
         let rule = Rule(app: "Terminal", title: "([")
         XCTAssertFalse(rule.matches(bundleID: nil, appName: "Terminal", title: "anything"))

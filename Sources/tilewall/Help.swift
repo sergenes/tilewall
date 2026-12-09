@@ -99,7 +99,7 @@ final class HelpWindow {
         }
 
         heading("Settings")
-        add("Hotkeys, rules, gap and backdrop color are set in\n")
+        add("Hotkeys, rules and the gap between tiles are set in\n")
         add(Paths.config.path + "\n", font: .monospacedSystemFont(ofSize: 12, weight: .regular))
         add("Choose Reload Config after editing it. Run ")
         add("tilewall help", font: .monospacedSystemFont(ofSize: 12, weight: .regular))

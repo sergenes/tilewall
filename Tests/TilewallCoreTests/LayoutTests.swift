@@ -289,7 +289,6 @@ final class ConfigTests: XCTestCase {
         XCTAssertEqual(config.rules, Config.defaultRules)
         XCTAssertEqual(config.hotkeys["toggle"], "")
         XCTAssertEqual(config.hotkeys["next"], "ctrl+alt+d")
-        XCTAssertEqual(config.backdrop, "auto")
         XCTAssertEqual(config.orientation, .landscape)
         XCTAssertEqual(try JSONDecoder().decode(Config.self, from: Data(#"{"orientation": "portrait"}"#.utf8)).orientation, .portrait)
     }

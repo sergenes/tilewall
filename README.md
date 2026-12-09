@@ -4,7 +4,7 @@
 <h1 align="center">tilewall</h1>
 <p align="center">See all your agents at once.</p>
 <p align="center">
-  <a href="https://github.com/sergenes/tilewall/releases/latest"><img src="https://img.shields.io/badge/version-0.3.1-4f8ff7" alt="version 0.3.1"></a>
+  <a href="https://github.com/sergenes/tilewall/releases/latest"><img src="https://img.shields.io/badge/version-0.3.2-4f8ff7" alt="version 0.3.2"></a>
   <a href="https://github.com/sergenes/tilewall/actions/workflows/test.yml"><img src="https://github.com/sergenes/tilewall/actions/workflows/test.yml/badge.svg" alt="test status"></a>
   <img src="https://img.shields.io/badge/macOS-13%2B-5cc78f" alt="macOS 13 or later">
   <img src="https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-universal-9e80f0" alt="universal binary">
@@ -186,7 +186,6 @@ Run `tilewall reload` after editing it.
   "focusFraction": 0.5,
   "gap": 0,
   "targetAspect": 1.5,
-  "backdrop": "auto",
   "orientation": "landscape",
   "checkForUpdates": true,
   "hotkeys": { "toggle": "ctrl+alt+t", "next": "ctrl+alt+d", "prev": "ctrl+alt+a", "forward": "ctrl+alt+shift+d", "back": "ctrl+alt+shift+a", "even": "ctrl+alt+e", "fill": "ctrl+alt+f", "send": "ctrl+alt+s", "retile": "ctrl+alt+r", "pause": "ctrl+alt+z", "help": "ctrl+alt+q" }
@@ -205,10 +204,6 @@ Run `tilewall reload` after editing it.
   Tiles are packed using the size each window really took, so apps that snap to character cells, such as Terminal, still touch.
   The leftover of less than one cell ends up at the right and bottom edge of the group.
 - `targetAspect`: preferred width to height ratio of a small tile, which decides the grid shape.
-- `backdrop`: the color of the plain window tilewall keeps behind each group.
-  macOS rounds the corners of every window and gives other apps no way to switch that off.
-  The backdrop fills the notches those corners leave, so with a color that matches the windows the corners disappear.
-  Use `"#rrggbb"`, `"auto"` to follow the light or dark system appearance, or `"none"` to turn it off.
 - `orientation`: `"landscape"` grows the focused row, `"portrait"` grows the focused column.
 - `checkForUpdates`: `false` stops the daily question to GitHub about a newer release.
 - An empty hotkey string disables that hotkey.
